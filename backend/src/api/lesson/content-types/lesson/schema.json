@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "lessons",
+  "info": {
+    "singularName": "lesson",
+    "pluralName": "lessons",
+    "displayName": "Lesson",
+    "description": "LMS Course Lesson"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "order": {
+      "type": "integer",
+      "default": 1
+    },
+    "contentType": {
+      "type": "enumeration",
+      "enum": [
+        "video",
+        "text"
+      ],
+      "default": "video"
+    },
+    "videoUrl": {
+      "type": "string"
+    },
+    "content": {
+      "type": "text"
+    },
+    "duration": {
+      "type": "string",
+      "default": "10 mins"
+    },
+    "course": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::course.course",
+      "inversedBy": "lessons"
+    }
+  }
+}
