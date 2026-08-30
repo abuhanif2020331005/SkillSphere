@@ -191,67 +191,7 @@ The frontend will be available at `http://localhost:3000`.
 
 ---
 
-## 🎬 10-Minute Video Walkthrough Script & Demo Checklist
 
-Use this structured timeline during your screen recording (Loom / YouTube unlisted):
-
-```
-[0:00 - 1:00] 📌 Introduction & Architecture Overview
-- Introduce yourself and project scope.
-- Explain the decoupled architecture: Next.js App Router on Vercel + Strapi v5 on Railway.
-- Highlight the 4 distinct roles and differentiator features.
-
-[1:00 - 3:00] 🎓 Student Persona Demo
-- Open http://localhost:3000 and log in as Student (student@lms.com).
-- Navigate to /student: Show active enrolled courses and current 33% progress bar.
-- Open /learn/1: Sequenced lesson player with video & rich text content.
-- Check off Lesson 2: Point out how progress instantly jumps to 67% and persists to the database.
-- Click "Take Module Quiz": Complete questions, submit for server-side evaluation, and celebrate confetti pass!
-
-[3:00 - 4:40] 👨‍🏫 Instructor Persona Demo
-- Switch to Instructor (instructor@lms.com) via 1-click Role Switcher.
-- Navigate to /instructor: Show Instructor Studio.
-- Open "Create Course" / "Add Lesson" / "Add Quiz" modals.
-- Show the Live Student Progress Table tracking Student Rahim's completion percentage.
-
-[4:40 - 6:00] 📝 Content Manager Persona Demo
-- Switch to Content Manager (manager@lms.com).
-- Navigate to /content: Show global Course Catalog management.
-- Show Blog Management: Toggle a blog post from Draft to Published.
-- Open /blog as a guest to prove draft posts are hidden from unauthenticated users.
-
-[6:00 - 7:30] 👑 Admin Persona & Governance Demo
-- Switch to Admin (admin@lms.com).
-- Navigate to /admin: Show platform metric cards (Total Users, Courses, Enrollments, Quizzes).
-- Demonstrate User Management Table: Change a user's role dynamically and verify updated permissions.
-
-[7:30 - 9:00] 💻 Code Deep-Dive (Key Backend Logic)
-- Open backend/src/api/quiz-submission/controllers/quiz-submission.js:
-  Explain server-side auto-grading and answer sanitization.
-- Open backend/src/api/enrollment/controllers/enrollment.js:
-  Explain persistent progress computation.
-- Open backend/src/index.js:
-  Explain automatic role creation, permission binding, and data seeding.
-
-[9:00 - 10:00] 🚀 Deployment & Wrap-Up
-- Show Vercel and Railway configuration.
-- Conclude the walkthrough and thank the evaluation team.
-```
-
----
-
-## 🧪 Verification & Automated Testing
-
-Both frontend and backend contain automated verification scripts:
-- **Frontend Build Verification**: `npm run build` in `frontend/` (0 errors, 100% clean App Router output).
-- **Backend API & RBAC Verification**: Comprehensive PowerShell / cURL test suite verifying:
-  - 4-Role Authentication & JWT issuance.
-  - Role-protected route access.
-  - Server-side quiz evaluation & scoring.
-  - Enrollment progress calculation & persistence.
-  - Admin analytics aggregation.
-
----
 
 ## 👨‍💻 Author & Submission Info
 
