@@ -1,7 +1,10 @@
 import axios from 'axios';
 import { Course, Lesson, Quiz, QuizSubmission, Enrollment, BlogPost, AdminStats, User, UserRole } from '@/types';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:1337';
+const API_URL = 
+  process.env.NEXT_PUBLIC_API_URL || 
+  process.env.NEXT_PUBLIC_STRAPI_API_URL || 
+  'http://localhost:1337';
 
 export const apiClient = axios.create({
   baseURL: API_URL,
